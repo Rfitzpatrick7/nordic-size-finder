@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Country Ski Size Calculator: Find Your Nordic Ski Length</title>
+<meta name="description" content="Find your cross-country ski length by weight. Checks classic and skate skis against each brand&#x27;s own size chart.">
+
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">/ /</span> Nordic Size Finder</a>
+    <nav>
+      <a href="index.html">Calculator</a>
+      <a href="skis/index.html">Ski size charts</a>
+      <a href="guide/index.html">Sizing guide</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero">
+  <h1>What size cross-country skis do you need?</h1>
+  <p class="lede">Enter your weight and we'll check it against each brand's own size chart. Nordic skis are sized mainly by weight, not height, and every model is a little different.</p>
+</section>
+
+<section class="card calc" aria-labelledby="calc-title">
+  <h2 id="calc-title" class="visually-hidden">Ski size calculator</h2>
+  <form id="calc" novalidate>
+    <div class="field">
+      <label for="weight">Your weight</label>
+      <div class="inline">
+        <input id="weight" name="weight" type="number" inputmode="decimal" min="20" max="400" step="1" placeholder="e.g. 165" required>
+        <div class="toggle" role="radiogroup" aria-label="Weight unit">
+          <label><input type="radio" name="unit" value="lb" checked> lb</label>
+          <label><input type="radio" name="unit" value="kg"> kg</label>
+        </div>
+      </div>
+      <p class="hint">Include a loaded pack if you ski backcountry with one.</p>
+    </div>
+    <fieldset class="field">
+      <legend>Technique</legend>
+      <div class="choices">
+        <label><input type="radio" name="technique" value="Classic" checked> Classic</label>
+        <label><input type="radio" name="technique" value="Skate"> Skate</label>
+      </div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Your level</legend>
+      <div class="choices">
+        <label><input type="radio" name="level" value="beginner"> Beginner</label>
+        <label><input type="radio" name="level" value="intermediate" checked> Intermediate</label>
+        <label><input type="radio" name="level" value="advanced"> Advanced</label>
+      </div>
+      <p class="hint">When two lengths fit your weight, beginners get the shorter one and advanced skiers the longer one.</p>
+    </fieldset>
+    <div class="field">
+      <label for="height">Height <span class="optional">(optional, inches)</span></label>
+      <input id="height" name="height" type="number" inputmode="decimal" min="36" max="90" step="1" placeholder="e.g. 70">
+    </div>
+    <button type="submit" class="button primary">Find my size</button>
+  </form>
+</section>
+
+<section id="results" class="results" aria-live="polite"></section>
+
+<section class="explainer">
+  <h2>How this works</h2>
+  <ol>
+    <li><strong>Weight sets the length.</strong> A Nordic ski's camber is built to flatten under a certain body weight. Too light and you can't press the grip zone down; too heavy and the ski drags.</li>
+    <li><strong>Each brand publishes its own chart.</strong> We collect them model by model, so the same weight can mean 187 cm on one ski and 192 cm on another.</li>
+    <li><strong>Your level breaks ties.</strong> Shorter skis are easier to control; longer ones glide further for stronger skiers.</li>
+  </ol>
+  <p><a href="skis/index.html">Browse every size chart</a> or read the <a href="guide/index.html">sizing guide</a>.</p>
+</section>
+
+<script id="ski-data" type="application/json">[{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"182","n":182,"f":"Medium","lo":50,"hi":59,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"182","n":182,"f":"Stiff","lo":55,"hi":69,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"187","n":187,"f":"Medium","lo":55,"hi":64,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"187","n":187,"f":"Stiff","lo":65,"hi":79,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"192","n":192,"f":"Medium","lo":60,"hi":74,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"192","n":192,"f":"Stiff","lo":70,"hi":84,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"197","n":197,"f":"Medium","lo":65,"hi":79,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"197","n":197,"f":"Stiff","lo":75,"hi":94,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"202","n":202,"f":"Medium","lo":70,"hi":84,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"207","n":207,"f":"Medium","lo":80,"hi":94,"u":"kg"},{"b":"Fischer","m":"Twin Skin Pro","s":"fischer-twin-skin-pro","t":"Classic","c":"Sport skin","l":"207","n":207,"f":"Stiff","lo":95,"hi":115,"u":"kg"},{"b":"Fischer","m":"Aeroguide Skate 75","s":"fischer-aeroguide-skate-75","t":"Skate","c":"Touring skate","l":"165","n":165,"f":"","lo":40,"hi":65,"u":"kg"},{"b":"Fischer","m":"Aeroguide Skate 75","s":"fischer-aeroguide-skate-75","t":"Skate","c":"Touring skate","l":"175","n":175,"f":"","lo":55,"hi":80,"u":"kg"},{"b":"Fischer","m":"Aeroguide Skate 75","s":"fischer-aeroguide-skate-75","t":"Skate","c":"Touring skate","l":"185","n":185,"f":"","lo":75,"hi":105,"u":"kg"},{"b":"Fischer","m":"Transnordic 66","s":"fischer-transnordic-66","t":"Classic","c":"Backcountry","l":"180","n":180,"f":"","lo":40,"hi":50,"u":"kg"},{"b":"Fischer","m":"Transnordic 66","s":"fischer-transnordic-66","t":"Classic","c":"Backcountry","l":"185","n":185,"f":"","lo":45,"hi":55,"u":"kg"},{"b":"Fischer","m":"Transnordic 66","s":"fischer-transnordic-66","t":"Classic","c":"Backcountry","l":"190","n":190,"f":"","lo":55,"hi":70,"u":"kg"},{"b":"Fischer","m":"Transnordic 66","s":"fischer-transnordic-66","t":"Classic","c":"Backcountry","l":"195","n":195,"f":"","lo":60,"hi":75,"u":"kg"},{"b":"Fischer","m":"Transnordic 66","s":"fischer-transnordic-66","t":"Classic","c":"Backcountry","l":"200","n":200,"f":"","lo":65,"hi":85,"u":"kg"},{"b":"Fischer","m":"Transnordic 66","s":"fischer-transnordic-66","t":"Classic","c":"Backcountry","l":"205","n":205,"f":"","lo":75,"hi":95,"u":"kg"},{"b":"Fischer","m":"Transnordic 66","s":"fischer-transnordic-66","t":"Classic","c":"Backcountry","l":"210","n":210,"f":"","lo":80,"hi":105,"u":"kg"},{"b":"Fischer","m":"RCR Junior Skate","s":"fischer-rcr-junior-skate","t":"Skate","c":"Junior race","l":"161","n":161,"f":"","lo":40,"hi":49,"u":"kg"},{"b":"Fischer","m":"RCR Junior Skate","s":"fischer-rcr-junior-skate","t":"Skate","c":"Junior race","l":"171","n":171,"f":"","lo":50,"hi":60,"u":"kg"},{"b":"Salomon","m":"Snowscape 7","s":"salomon-snowscape-7","t":"Classic","c":"Touring","l":"S","n":null,"f":"","lo":88,"hi":110,"u":"lb"},{"b":"Salomon","m":"Snowscape 7","s":"salomon-snowscape-7","t":"Classic","c":"Touring","l":"M","n":null,"f":"","lo":110,"hi":145,"u":"lb"},{"b":"Salomon","m":"Snowscape 7","s":"salomon-snowscape-7","t":"Classic","c":"Touring","l":"L","n":null,"f":"","lo":130,"hi":165,"u":"lb"},{"b":"Salomon","m":"Snowscape 7","s":"salomon-snowscape-7","t":"Classic","c":"Touring","l":"XL","n":null,"f":"","lo":155,"hi":198,"u":"lb"},{"b":"Salomon","m":"Snowscape 7","s":"salomon-snowscape-7","t":"Classic","c":"Touring","l":"XXL","n":null,"f":"","lo":198,"hi":null,"u":"lb"},{"b":"Salomon","m":"Escape 64 Outpath","s":"salomon-escape-64-outpath","t":"Classic","c":"Off-track","l":"165","n":165,"f":"","lo":88,"hi":121,"u":"lb"},{"b":"Salomon","m":"Escape 64 Outpath","s":"salomon-escape-64-outpath","t":"Classic","c":"Off-track","l":"175","n":175,"f":"","lo":110,"hi":143,"u":"lb"},{"b":"Salomon","m":"Escape 64 Outpath","s":"salomon-escape-64-outpath","t":"Classic","c":"Off-track","l":"185","n":185,"f":"","lo":132,"hi":165,"u":"lb"},{"b":"Salomon","m":"Escape 64 Outpath","s":"salomon-escape-64-outpath","t":"Classic","c":"Off-track","l":"195","n":195,"f":"","lo":155,"hi":187,"u":"lb"},{"b":"Salomon","m":"Escape 64 Outpath","s":"salomon-escape-64-outpath","t":"Classic","c":"Off-track","l":"205","n":205,"f":"","lo":176,"hi":null,"u":"lb"},{"b":"Salomon","m":"Endurance Skate RS8","s":"salomon-endurance-skate-rs8","t":"Skate","c":"Sport","l":"174","n":174,"f":"","lo":40,"hi":55,"u":"kg"},{"b":"Salomon","m":"Endurance Skate RS8","s":"salomon-endurance-skate-rs8","t":"Skate","c":"Sport","l":"179","n":179,"f":"","lo":50,"hi":65,"u":"kg"},{"b":"Salomon","m":"Endurance Skate RS8","s":"salomon-endurance-skate-rs8","t":"Skate","c":"Sport","l":"186","n":186,"f":"","lo":60,"hi":75,"u":"kg"},{"b":"Salomon","m":"Junior S/MAX Skate & RS","s":"salomon-junior-s-max-skate-and-rs","t":"Skate","c":"Junior","l":"126","n":126,"f":"","lo":15,"hi":30,"u":"kg"},{"b":"Salomon","m":"Junior S/MAX Skate & RS","s":"salomon-junior-s-max-skate-and-rs","t":"Skate","c":"Junior","l":"137","n":137,"f":"","lo":20,"hi":35,"u":"kg"},{"b":"Salomon","m":"Junior S/MAX Skate & RS","s":"salomon-junior-s-max-skate-and-rs","t":"Skate","c":"Junior","l":"144","n":144,"f":"","lo":25,"hi":40,"u":"kg"},{"b":"Salomon","m":"Junior S/MAX Skate & RS","s":"salomon-junior-s-max-skate-and-rs","t":"Skate","c":"Junior","l":"151","n":151,"f":"","lo":30,"hi":45,"u":"kg"},{"b":"Salomon","m":"Junior S/MAX Skate & RS","s":"salomon-junior-s-max-skate-and-rs","t":"Skate","c":"Junior","l":"158","n":158,"f":"","lo":35,"hi":50,"u":"kg"},{"b":"Salomon","m":"Junior S/MAX Skate & RS","s":"salomon-junior-s-max-skate-and-rs","t":"Skate","c":"Junior","l":"165","n":165,"f":"","lo":40,"hi":55,"u":"kg"},{"b":"Salomon","m":"Junior S/MAX Skate & RS","s":"salomon-junior-s-max-skate-and-rs","t":"Skate","c":"Junior","l":"172","n":172,"f":"","lo":45,"hi":65,"u":"kg"},{"b":"Rossignol","m":"X-ium R-Skin Stiff","s":"rossignol-x-ium-r-skin-stiff","t":"Classic","c":"Race skin","l":"186","n":186,"f":"Stiff","lo":55,"hi":70,"u":"kg"},{"b":"Rossignol","m":"X-ium R-Skin Stiff","s":"rossignol-x-ium-r-skin-stiff","t":"Classic","c":"Race skin","l":"191","n":191,"f":"Stiff","lo":65,"hi":75,"u":"kg"},{"b":"Rossignol","m":"X-ium R-Skin Stiff","s":"rossignol-x-ium-r-skin-stiff","t":"Classic","c":"Race skin","l":"198","n":198,"f":"Stiff","lo":70,"hi":90,"u":"kg"},{"b":"Rossignol","m":"X-ium R-Skin Stiff","s":"rossignol-x-ium-r-skin-stiff","t":"Classic","c":"Race skin","l":"203","n":203,"f":"Stiff","lo":80,"hi":100,"u":"kg"},{"b":"Rossignol","m":"X-ium R-Skin Stiff","s":"rossignol-x-ium-r-skin-stiff","t":"Classic","c":"Race skin","l":"208","n":208,"f":"Stiff","lo":90,"hi":110,"u":"kg"},{"b":"Rossignol","m":"Evo XC 60","s":"rossignol-evo-xc-60","t":"Classic","c":"Touring","l":"166","n":166,"f":"","lo":90,"hi":120,"u":"lb"},{"b":"Rossignol","m":"Evo XC 60","s":"rossignol-evo-xc-60","t":"Classic","c":"Touring","l":"176","n":176,"f":"","lo":120,"hi":150,"u":"lb"},{"b":"Rossignol","m":"Evo XC 60","s":"rossignol-evo-xc-60","t":"Classic","c":"Touring","l":"186","n":186,"f":"","lo":150,"hi":180,"u":"lb"},{"b":"Rossignol","m":"Evo XC 60","s":"rossignol-evo-xc-60","t":"Classic","c":"Touring","l":"196","n":196,"f":"","lo":180,"hi":null,"u":"lb"},{"b":"Rossignol","m":"Evo OT 65 Positrack","s":"rossignol-evo-ot-65-positrack","t":"Classic","c":"Compact touring","l":"165","n":165,"f":"","lo":90,"hi":120,"u":"lb"},{"b":"Rossignol","m":"Evo OT 65 Positrack","s":"rossignol-evo-ot-65-positrack","t":"Classic","c":"Compact touring","l":"175","n":175,"f":"","lo":120,"hi":150,"u":"lb"},{"b":"Rossignol","m":"Evo OT 65 Positrack","s":"rossignol-evo-ot-65-positrack","t":"Classic","c":"Compact touring","l":"185","n":185,"f":"","lo":150,"hi":180,"u":"lb"},{"b":"Rossignol","m":"Evo OT 65 Positrack","s":"rossignol-evo-ot-65-positrack","t":"Classic","c":"Compact touring","l":"195","n":195,"f":"","lo":180,"hi":null,"u":"lb"},{"b":"Rossignol","m":"BC 80 Positrack","s":"rossignol-bc-80-positrack","t":"Classic","c":"Backcountry","l":"166","n":166,"f":"","lo":90,"hi":119,"u":"lb"},{"b":"Rossignol","m":"BC 80 Positrack","s":"rossignol-bc-80-positrack","t":"Classic","c":"Backcountry","l":"176","n":176,"f":"","lo":120,"hi":150,"u":"lb"},{"b":"Rossignol","m":"BC 80 Positrack","s":"rossignol-bc-80-positrack","t":"Classic","c":"Backcountry","l":"186","n":186,"f":"","lo":150,"hi":180,"u":"lb"},{"b":"Rossignol","m":"BC 80 Positrack","s":"rossignol-bc-80-positrack","t":"Classic","c":"Backcountry","l":"196","n":196,"f":"","lo":180,"hi":null,"u":"lb"},{"b":"Rossignol","m":"Evo XC 55 Jr","s":"rossignol-evo-xc-55-jr","t":"Classic","c":"Junior touring","l":"110","n":110,"f":"","lo":35,"hi":59,"u":"lb"},{"b":"Rossignol","m":"Evo XC 55 Jr","s":"rossignol-evo-xc-55-jr","t":"Classic","c":"Junior touring","l":"130","n":130,"f":"","lo":59,"hi":84,"u":"lb"},{"b":"Rossignol","m":"Evo XC 55 Jr","s":"rossignol-evo-xc-55-jr","t":"Classic","c":"Junior touring","l":"150","n":150,"f":"","lo":84,"hi":110,"u":"lb"},{"b":"Atomic","m":"Savor 46 Skintec","s":"atomic-savor-46-skintec","t":"Classic","c":"Touring skin","l":"174","n":174,"f":"","lo":45,"hi":55,"u":"kg"},{"b":"Atomic","m":"Savor 46 Skintec","s":"atomic-savor-46-skintec","t":"Classic","c":"Touring skin","l":"181","n":181,"f":"","lo":55,"hi":65,"u":"kg"},{"b":"Atomic","m":"Savor 46 Skintec","s":"atomic-savor-46-skintec","t":"Classic","c":"Touring skin","l":"188","n":188,"f":"","lo":55,"hi":70,"u":"kg"},{"b":"Atomic","m":"Savor 46 Skintec","s":"atomic-savor-46-skintec","t":"Classic","c":"Touring skin","l":"195","n":195,"f":"","lo":60,"hi":75,"u":"kg"},{"b":"Atomic","m":"Savor 46 Skintec","s":"atomic-savor-46-skintec","t":"Classic","c":"Touring skin","l":"202","n":202,"f":"","lo":70,"hi":95,"u":"kg"},{"b":"Atomic","m":"Savor 46 Skintec","s":"atomic-savor-46-skintec","t":"Classic","c":"Touring skin","l":"209","n":209,"f":"","lo":75,"hi":100,"u":"kg"}]</script>
+<script src="app.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Sizes come from manufacturer weight charts as published by the brand or by retailers, last checked December 2026. They are a starting point: confirm with a ski shop before you buy, especially for race skis.</p>
+    <p><a href="about/index.html">About and affiliate disclosure</a></p>
+  </div>
+</footer>
+</body>
+</html>
