@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Nordic Size Finder static site.
+"""Build the CamberCheck static site (cambercheck.com).
 
 Reads data/skis.csv (exported from the sizing Sheet) and data/links.json,
 and writes a complete static site into site/ for Cloudflare Pages.
@@ -25,8 +25,8 @@ DATA = ROOT / "data"
 STATIC = ROOT / "static"
 OUT = ROOT / "site"
 
-SITE_NAME = "Nordic Size Finder"
-SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
+SITE_NAME = "CamberCheck"
+SITE_URL = os.environ.get("SITE_URL", "https://cambercheck.com").rstrip("/")
 CHARTS_CHECKED = "December 2026"
 LB_PER_KG = 2.20462
 

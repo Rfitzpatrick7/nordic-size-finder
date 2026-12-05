@@ -1,4 +1,4 @@
-# Nordic Size Finder
+# CamberCheck (cambercheck.com)
 
 A cross-country ski size calculator and size-chart site, built from manufacturers' published weight charts.
 
@@ -18,7 +18,7 @@ Rows marked **Sources conflict** in the Status column stay in the data but are l
 2. Download the **Sizing data** tab as CSV and save it over `data/skis.csv`. Extra columns are fine; the build reads columns by name.
 3. Run `python3 build.py` and commit `data/` and `site/`.
 
-Once the domain is set, build with `SITE_URL=https://yourdomain.com python3 build.py` to add canonical links and `sitemap.xml`.
+The build adds canonical links, `sitemap.xml` and `robots.txt` for https://cambercheck.com. To build for another address, set `SITE_URL`, e.g. `SITE_URL=https://preview.example.com python3 build.py`.
 
 ## Cloudflare Pages settings
 
