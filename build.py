@@ -146,10 +146,43 @@ def load_links():
 
 # ---------------------------------------------------------------- templates
 
-def page(title, description, body, path, depth):
+def wax_class(category):
+    """Kick-wax colour family for a ski category, used as the card's colour band."""
+    c = category.lower()
+    if "junior" in c:
+        return "wax-yellow"
+    if "race" in c:
+        return "wax-red"
+    if "backcountry" in c or "off-track" in c:
+        return "wax-green"
+    if "sport" in c:
+        return "wax-violet"
+    return "wax-blue"
+
+
+LOGO_SVG = (
+    '<svg class="logo-mark" viewBox="0 0 64 24" aria-hidden="true">'
+    '<path d="M3 9 Q6 19 14 19 C26 19 24 11 32 11 C40 11 38 19 50 19 L61 18" '
+    'fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    '</svg>'
+)
+
+
+def page(title, description, body, path, depth, active="", bare=False):
     # depth=None gives root-absolute links, for pages served at any path (404).
     prefix = "/" if depth is None else "../" * depth
     canonical = f'<link rel="canonical" href="{esc(SITE_URL + path)}">' if SITE_URL else ""
+
+    def nav_link(href, label, key):
+        current = ' aria-current="page"' if key == active else ""
+        return f'<a href="{prefix}{href}"{current}>{label}</a>'
+
+    nav = "".join([
+        nav_link("index.html", "Ski size", "skis"),
+        nav_link("poles/index.html", "Pole size", "poles"),
+        nav_link("skis/index.html", "Size charts", "charts"),
+        nav_link("guide/index.html", "Guide", "guide"),
+    ])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -158,32 +191,57 @@ def page(title, description, body, path, depth):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 {canonical}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <link rel="stylesheet" href="{prefix}styles.css">
 <link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12302f">
 </head>
 <body>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="{prefix}index.html"><span class="brand-mark" aria-hidden="true">/ /</span> {SITE_NAME}</a>
-    <nav>
-      <a href="{prefix}index.html">Calculator</a>
-      <a href="{prefix}skis/index.html">Ski size charts</a>
-      <a href="{prefix}guide/index.html">Sizing guide</a>
-    </nav>
+  <div class="wrap header-row">
+    <a class="brand" href="{prefix}index.html">{LOGO_SVG}<span>CamberCheck</span></a>
+    <nav aria-label="Main">{nav}</nav>
   </div>
 </header>
-<main class="wrap">
-{body}
+<main>
+{body if bare else f'<div class="wrap page">{body}</div>'}
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <p>Sizes come from manufacturer weight charts as published by the brand or by retailers, last checked {CHARTS_CHECKED}. They are a starting point: confirm with a ski shop before you buy, especially for race skis.</p>
-    <p><a href="{prefix}about/index.html">About and affiliate disclosure</a></p>
+  <div class="wrap footer-row">
+    <p>Sizes come from manufacturer weight charts as published by the brand or by retailers, last checked {CHARTS_CHECKED}. Treat them as a starting point and confirm with a ski shop before you buy, especially for race skis.</p>
+    <p><a href="{prefix}about/index.html">About CamberCheck and affiliate disclosure</a></p>
   </div>
 </footer>
 </body>
 </html>
 """
+
+def camber_figure(caption):
+    return f"""<figure class="camber" aria-hidden="true">
+  <svg class="camber-svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <path class="snow-line" d="M0 108 H1200" vector-effect="non-scaling-stroke"/>
+    <path class="ski" id="ski-path" d="M24 64 Q44 102 124 102 C360 38 840 38 1076 102 Q1150 102 1178 96" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <figcaption>{caption}</figcaption>
+</figure>"""
+
+
+HEIGHT_FIELD = """
+    <div class="field">
+      <span class="label" id="height-label">Your height</span>
+      <div class="inline height-inputs" role="group" aria-labelledby="height-label">
+        <span class="unit-box imperial"><input name="feet" type="number" inputmode="numeric" min="3" max="7" step="1" placeholder="5" aria-label="Feet"><span>ft</span></span>
+        <span class="unit-box imperial"><input name="inches" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="10" aria-label="Inches"><span>in</span></span>
+        <span class="unit-box metric" hidden><input name="cm" type="number" inputmode="numeric" min="90" max="220" step="1" placeholder="178" aria-label="Centimeters"><span>cm</span></span>
+        <div class="toggle" role="radiogroup" aria-label="Height unit">
+          <label><input type="radio" name="hunit" value="imperial" checked> ft/in</label>
+          <label><input type="radio" name="hunit" value="metric"> cm</label>
+        </div>
+      </div>
+      {hint}
+    </div>"""
 
 
 def shop_links(model, links):
@@ -203,64 +261,72 @@ def build_index(models):
         for r in m["rows"]:
             publish.append({
                 "b": m["brand"], "m": m["model"], "s": m["slug"], "t": r["technique"],
-                "c": m["category"], "l": r["length"], "n": r["lengthNum"], "f": r["flex"],
-                "lo": r["min"], "hi": r["max"], "u": r["unit"],
+                "c": m["category"], "w": wax_class(m["category"]), "l": r["length"],
+                "n": r["lengthNum"], "f": r["flex"], "lo": r["min"], "hi": r["max"], "u": r["unit"],
             })
     data_json = json.dumps(publish, separators=(",", ":"))
+    height = HEIGHT_FIELD.format(hint='<p class="hint">Optional. Adds your pole length to the results.</p>')
     body = f"""
 <section class="hero">
-  <h1>What size cross-country skis do you need?</h1>
-  <p class="lede">Enter your weight and we'll check it against each brand's own size chart. Nordic skis are sized mainly by weight, not height, and every model is a little different.</p>
-</section>
-
-<section class="card calc" aria-labelledby="calc-title">
-  <h2 id="calc-title" class="visually-hidden">Ski size calculator</h2>
-  <form id="calc" novalidate>
-    <div class="field">
-      <label for="weight">Your weight</label>
-      <div class="inline">
-        <input id="weight" name="weight" type="number" inputmode="decimal" min="20" max="400" step="1" placeholder="e.g. 165" required>
-        <div class="toggle" role="radiogroup" aria-label="Weight unit">
-          <label><input type="radio" name="unit" value="lb" checked> lb</label>
-          <label><input type="radio" name="unit" value="kg"> kg</label>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Find your Nordic ski length by weight.</h1>
+      <p class="lede">Cross-country skis are sized by how much you weigh, and every model is built a little differently. CamberCheck checks your weight against each brand's own chart.</p>
+      <p class="count">{len(models)} ski models from {len(set(m["brand"] for m in models))} brands, classic and skate.</p>
+      {camber_figure("The arch under the binding is the camber. The right length is the one your weight presses just flat when you kick.")}
+    </div>
+    <form id="calc" class="panel calc" novalidate>
+      <div class="field">
+        <label class="label" for="weight">Your weight</label>
+        <div class="inline">
+          <span class="unit-box wide"><input id="weight" name="weight" type="number" inputmode="decimal" min="20" max="400" step="1" placeholder="165" required></span>
+          <div class="toggle" role="radiogroup" aria-label="Weight unit">
+            <label><input type="radio" name="unit" value="lb" checked> lb</label>
+            <label><input type="radio" name="unit" value="kg"> kg</label>
+          </div>
         </div>
+        <p class="hint">Skiing backcountry with a pack? Add its weight.</p>
       </div>
-      <p class="hint">Include a loaded pack if you ski backcountry with one.</p>
-    </div>
-    <fieldset class="field">
-      <legend>Technique</legend>
-      <div class="choices">
-        <label><input type="radio" name="technique" value="Classic" checked> Classic</label>
-        <label><input type="radio" name="technique" value="Skate"> Skate</label>
-      </div>
-    </fieldset>
-    <fieldset class="field">
-      <legend>Your level</legend>
-      <div class="choices">
-        <label><input type="radio" name="level" value="beginner"> Beginner</label>
-        <label><input type="radio" name="level" value="intermediate" checked> Intermediate</label>
-        <label><input type="radio" name="level" value="advanced"> Advanced</label>
-      </div>
-      <p class="hint">When two lengths fit your weight, beginners get the shorter one and advanced skiers the longer one.</p>
-    </fieldset>
-    <div class="field">
-      <label for="height">Height <span class="optional">(optional, inches)</span></label>
-      <input id="height" name="height" type="number" inputmode="decimal" min="36" max="90" step="1" placeholder="e.g. 70">
-    </div>
-    <button type="submit" class="button primary">Find my size</button>
-  </form>
+      <fieldset class="field">
+        <legend class="label">Technique</legend>
+        <div class="choices">
+          <label><input type="radio" name="technique" value="Classic" checked> Classic</label>
+          <label><input type="radio" name="technique" value="Skate"> Skate</label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="label">Your level</legend>
+        <div class="choices">
+          <label><input type="radio" name="level" value="beginner"> Beginner</label>
+          <label><input type="radio" name="level" value="intermediate" checked> Intermediate</label>
+          <label><input type="radio" name="level" value="advanced"> Advanced</label>
+        </div>
+        <p class="hint">When two lengths fit, beginners get the shorter ski and advanced skiers the longer one.</p>
+      </fieldset>
+      {height}
+      <button type="submit" class="button primary">Find my ski size</button>
+    </form>
+  </div>
 </section>
 
-<section id="results" class="results" aria-live="polite"></section>
+<section id="results" class="wrap results" aria-live="polite"></section>
 
-<section class="explainer">
-  <h2>How this works</h2>
-  <ol>
-    <li><strong>Weight sets the length.</strong> A Nordic ski's camber is built to flatten under a certain body weight. Too light and you can't press the grip zone down; too heavy and the ski drags.</li>
-    <li><strong>Each brand publishes its own chart.</strong> We collect them model by model, so the same weight can mean 187 cm on one ski and 192 cm on another.</li>
-    <li><strong>Your level breaks ties.</strong> Shorter skis are easier to control; longer ones glide further for stronger skiers.</li>
-  </ol>
-  <p><a href="skis/index.html">Browse every size chart</a> or read the <a href="guide/index.html">sizing guide</a>.</p>
+<section class="wrap facts">
+  <div class="fact">
+    <h2>Why weight, not height</h2>
+    <p>A Nordic ski's camber is built to flatten under a set weight range. Too light for the ski and you can't press the grip zone onto the snow; too heavy and it drags.</p>
+  </div>
+  <div class="fact">
+    <h2>Why each brand differs</h2>
+    <p>The same skier can fit a 187 cm ski from one maker and a 192 cm from another. That's why we keep a chart per model instead of one rule.</p>
+  </div>
+  <div class="fact">
+    <h2>When two sizes fit</h2>
+    <p>Shorter skis are easier to control. Longer skis glide further for stronger skiers. Your level decides which one we show first.</p>
+  </div>
+</section>
+<section class="wrap more">
+  <p><a href="skis/index.html">Browse all {len(models)} size charts</a> or read the <a href="guide/index.html">sizing guide</a>.</p>
 </section>
 
 <script id="ski-data" type="application/json">{data_json}</script>
@@ -268,8 +334,52 @@ def build_index(models):
 """
     return page(
         "Cross-Country Ski Size Calculator: Find Your Nordic Ski Length",
-        "Find your cross-country ski length by weight. Checks classic and skate skis against each brand's own size chart.",
-        body, "/", 0,
+        "Find your cross-country ski length by weight. Checks classic and skate skis against each brand's own size chart, and gives your pole length too.",
+        body, "/", 0, active="skis", bare=True,
+    )
+
+
+def build_poles():
+    height = HEIGHT_FIELD.format(hint="")
+    body = f"""
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Cross-country pole length calculator.</h1>
+      <p class="lede">Pole length comes from your height, and skate poles run longer than classic poles. Enter your height to get both.</p>
+      <ul class="rules">
+        <li>Classic poles reach about your armpit: height × 0.83.</li>
+        <li>Skate poles reach about your nose: height × 0.89.</li>
+      </ul>
+    </div>
+    <form id="poles" class="panel calc" novalidate>
+      {height}
+      <button type="submit" class="button primary">Find my pole size</button>
+    </form>
+  </div>
+</section>
+<section id="pole-results" class="wrap results" aria-live="polite"></section>
+<section class="wrap facts">
+  <div class="fact">
+    <h2>Between two sizes?</h2>
+    <p>Poles are usually sold in 5 cm steps, so we round to the nearest one and show the exact number beside it.</p>
+  </div>
+  <div class="fact">
+    <h2>Sizing kids</h2>
+    <p>The same formulas work for kids. Measure again each season, since a growing skier can need a new length every winter.</p>
+  </div>
+  <div class="fact">
+    <h2>Now size your skis</h2>
+    <p>Ski length depends on weight, not height. <a href="../index.html">Use the ski size calculator</a>.</p>
+  </div>
+</section>
+<p class="wrap small">Pole formulas from <a href="https://www.salomon.com/en-gb/sg/a/what-size-cross-country-skis-do-i-need" rel="nofollow noopener" target="_blank">Salomon's cross-country sizing guide</a>.</p>
+<script src="../app.js"></script>
+"""
+    return page(
+        "Cross-Country Ski Pole Length Calculator: Classic and Skate",
+        "Find your cross-country ski pole length for classic and skate skiing from your height, in feet and inches or centimeters.",
+        body, "/poles/", 1, active="poles", bare=True,
     )
 
 
@@ -312,6 +422,7 @@ def build_model_page(model, models, links):
     body = f"""
 <nav class="crumbs"><a href="../../index.html">Calculator</a> / <a href="../index.html">Size charts</a> / {esc(model["name"])}</nav>
 <article>
+  <p class="tag {wax_class(model["category"])}">{esc(model["technique"])} ski, {esc(model["category"].lower())}</p>
   <h1>{esc(model["name"])} size chart</h1>
   <p class="lede">{lede}</p>
   {notes_html}
@@ -327,7 +438,7 @@ def build_model_page(model, models, links):
 """
     title = f'{model["name"]} Size Chart: Ski Length by Weight'
     desc = f'{model["name"]} size chart: which length to choose for your weight, in lb and kg, from the brand\'s published chart.'
-    return page(title, desc, body, f'/skis/{model["slug"]}/', 2)
+    return page(title, desc, body, f'/skis/{model["slug"]}/', 2, active="charts")
 
 
 def build_models_index(models):
@@ -339,7 +450,7 @@ def build_models_index(models):
         if not items:
             continue
         lis = "".join(
-            f'<li><a href="{m["slug"]}/index.html">{esc(m["name"])}</a> <span class="tag">{esc(m["category"])}</span></li>'
+            f'<li><a href="{m["slug"]}/index.html">{esc(m["name"])}</a> <span class="tag {wax_class(m["category"])}">{esc(m["category"])}</span></li>'
             for m in sorted(items, key=lambda m: m["name"])
         )
         sections.append(f"<section><h2>{esc(tech)} skis</h2><ul class=\"link-list\">{lis}</ul></section>")
@@ -352,7 +463,7 @@ def build_models_index(models):
     return page(
         "Cross-Country Ski Size Charts by Brand and Model",
         "Size charts for classic and skate cross-country skis from Fischer, Salomon, Rossignol and Atomic, by skier weight.",
-        body, "/skis/", 1,
+        body, "/skis/", 1, active="charts",
     )
 
 
@@ -384,12 +495,12 @@ def build_guide():
 <h1>How to size cross-country skis</h1>
 <p class="lede">The short version: find your weight on the chart for the exact ski you're buying. These rules cover the rest.</p>
 {items}
-<p><a class="button primary" href="../index.html">Use the calculator</a></p>
+<p><a class="button primary" href="../index.html">Find my ski size</a> <a class="button" href="../poles/index.html">Find my pole size</a></p>
 """
     return page(
         "How to Size Cross-Country Skis: Classic, Skate and Kids",
         "How to choose cross-country ski length by weight, when to size up or down, skate vs classic length, kids' sizing and pole length.",
-        body, "/guide/", 1,
+        body, "/guide/", 1, active="guide",
     )
 
 
@@ -438,11 +549,12 @@ def main():
     write(OUT / "skis" / "index.html", build_models_index(models))
     for m in models:
         write(OUT / "skis" / m["slug"] / "index.html", build_model_page(m, models, links))
+    write(OUT / "poles" / "index.html", build_poles())
     write(OUT / "guide" / "index.html", build_guide())
     write(OUT / "about" / "index.html", build_about())
     write(OUT / "404.html", build_404())
 
-    paths = ["/", "/skis/", "/guide/", "/about/"] + [f'/skis/{m["slug"]}/' for m in models]
+    paths = ["/", "/poles/", "/skis/", "/guide/", "/about/"] + [f'/skis/{m["slug"]}/' for m in models]
     if SITE_URL:
         urls = "".join(f"<url><loc>{esc(SITE_URL + p)}</loc></url>" for p in paths)
         write(OUT / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')

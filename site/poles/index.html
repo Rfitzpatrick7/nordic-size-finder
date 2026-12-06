@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Country Ski Pole Length Calculator: Classic and Skate</title>
+<meta name="description" content="Find your cross-country ski pole length for classic and skate skiing from your height, in feet and inches or centimeters.">
+<link rel="canonical" href="https://cambercheck.com/poles/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12302f">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../index.html"><svg class="logo-mark" viewBox="0 0 64 24" aria-hidden="true"><path d="M3 9 Q6 19 14 19 C26 19 24 11 32 11 C40 11 38 19 50 19 L61 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CamberCheck</span></a>
+    <nav aria-label="Main"><a href="../index.html">Ski size</a><a href="../poles/index.html" aria-current="page">Pole size</a><a href="../skis/index.html">Size charts</a><a href="../guide/index.html">Guide</a></nav>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Cross-country pole length calculator.</h1>
+      <p class="lede">Pole length comes from your height, and skate poles run longer than classic poles. Enter your height to get both.</p>
+      <ul class="rules">
+        <li>Classic poles reach about your armpit: height × 0.83.</li>
+        <li>Skate poles reach about your nose: height × 0.89.</li>
+      </ul>
+    </div>
+    <form id="poles" class="panel calc" novalidate>
+      
+    <div class="field">
+      <span class="label" id="height-label">Your height</span>
+      <div class="inline height-inputs" role="group" aria-labelledby="height-label">
+        <span class="unit-box imperial"><input name="feet" type="number" inputmode="numeric" min="3" max="7" step="1" placeholder="5" aria-label="Feet"><span>ft</span></span>
+        <span class="unit-box imperial"><input name="inches" type="number" inputmode="numeric" min="0" max="11" step="1" placeholder="10" aria-label="Inches"><span>in</span></span>
+        <span class="unit-box metric" hidden><input name="cm" type="number" inputmode="numeric" min="90" max="220" step="1" placeholder="178" aria-label="Centimeters"><span>cm</span></span>
+        <div class="toggle" role="radiogroup" aria-label="Height unit">
+          <label><input type="radio" name="hunit" value="imperial" checked> ft/in</label>
+          <label><input type="radio" name="hunit" value="metric"> cm</label>
+        </div>
+      </div>
+      
+    </div>
+      <button type="submit" class="button primary">Find my pole size</button>
+    </form>
+  </div>
+</section>
+<section id="pole-results" class="wrap results" aria-live="polite"></section>
+<section class="wrap facts">
+  <div class="fact">
+    <h2>Between two sizes?</h2>
+    <p>Poles are usually sold in 5 cm steps, so we round to the nearest one and show the exact number beside it.</p>
+  </div>
+  <div class="fact">
+    <h2>Sizing kids</h2>
+    <p>The same formulas work for kids. Measure again each season, since a growing skier can need a new length every winter.</p>
+  </div>
+  <div class="fact">
+    <h2>Now size your skis</h2>
+    <p>Ski length depends on weight, not height. <a href="../index.html">Use the ski size calculator</a>.</p>
+  </div>
+</section>
+<p class="wrap small">Pole formulas from <a href="https://www.salomon.com/en-gb/sg/a/what-size-cross-country-skis-do-i-need" rel="nofollow noopener" target="_blank">Salomon's cross-country sizing guide</a>.</p>
+<script src="../app.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Sizes come from manufacturer weight charts as published by the brand or by retailers, last checked December 2026. Treat them as a starting point and confirm with a ski shop before you buy, especially for race skis.</p>
+    <p><a href="../about/index.html">About CamberCheck and affiliate disclosure</a></p>
+  </div>
+</footer>
+</body>
+</html>
